@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tab Group Links</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1>Tab Group Links</h1>
+      </div>
+      <div class="topbar-actions">
+        <label id="other-windows-wrap" class="toggle-inline" hidden>
+          <input id="include-other-windows" type="checkbox" />
+          <span>Todas las ventanas</span>
+        </label>
+        <button
+          id="refresh-btn"
+          type="button"
+          class="icon-btn"
+          title="Actualizar grupos"
+          aria-label="Actualizar grupos"
+        >
+          ↻
+        </button>
+      </div>
+    </header>
+
+    <main id="content" class="main" hidden>
+      <section class="section">
+        <div class="section-header">
+          <span class="section-label">Grupos abiertos</span>
+          <span id="group-count" class="muted"></span>
+        </div>
+        <ul id="group-list" class="group-list" role="listbox" aria-label="Grupos de pestañas abiertos"></ul>
+      </section>
+
+      <section class="controls" aria-label="Opciones de formato">
+        <label class="format-field">
+          <span class="control-label">Formato</span>
+          <select id="format-select">
+            <option value="url-title">URL Título</option>
+            <option value="title-url">Título - URL</option>
+            <option value="markdown">Markdown</option>
+            <option value="urls-only">Solo URLs</option>
+          </select>
+        </label>
+
+        <label class="checkbox-field">
+          <input id="clean-title-toggle" type="checkbox" />
+          <span>Limpiar sitio del título</span>
+        </label>
+      </section>
+
+      <section class="section preview-section">
+        <div class="section-header">
+          <div class="preview-title-wrap">
+            <span id="preview-title" class="section-label">Vista previa</span>
+            <span id="warning-badge" class="warning-badge" hidden></span>
+          </div>
+          <button id="reset-preview-btn" type="button" class="link-btn" hidden>
+            Restaurar
+          </button>
+        </div>
+
+        <textarea
+          id="preview-output"
+          class="preview-textarea"
+          rows="8"
+          wrap="off"
+          spellcheck="false"
+          aria-label="Lista generada del grupo seleccionado"
+        ></textarea>
+
+        <div class="actions">
+          <button id="copy-btn" type="button" class="btn btn-primary">
+            Copiar lista
+          </button>
+          <button id="download-btn" type="button" class="btn btn-secondary">
+            Descargar .txt
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <section id="empty-state" class="empty-state" hidden>
+      <p class="empty-title">No hay grupos de pestañas abiertos</p>
+      <p class="empty-desc">
+        Crea o abre un grupo en Chrome o Brave para ver sus enlaces aquí. Los grupos guardados y cerrados de la barra no aparecen hasta abrirlos.
+      </p>
+      <button id="show-other-windows-btn" type="button" class="btn btn-secondary" hidden></button>
+    </section>
+
+    <p id="status-msg" class="status-msg" role="status" aria-live="polite"></p>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

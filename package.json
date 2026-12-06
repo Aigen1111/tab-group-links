@@ -1,0 +1,10 @@
+{
+  "name": "tab-group-links",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Extensión ligera para exportar enlaces y títulos de grupos de pestañas en Chrome y Brave.",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}
