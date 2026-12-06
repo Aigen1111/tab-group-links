@@ -25,10 +25,11 @@ https://vimm.net/vault/25578 Tales of grace f
 
 ## Instalación en Brave o Chrome
 
-1. Abre `brave://extensions` (en Chrome, `chrome://extensions`).
-2. Activa el **Modo de desarrollador** (arriba a la derecha).
-3. Pulsa **Cargar descomprimida** y selecciona la carpeta `C:\Dev\tab-group-links`.
-4. Fija **Tab Group Links** en la barra de extensiones.
+1. Clona este repositorio o descarga el ZIP y descomprímelo en una carpeta que vayas a conservar.
+2. Abre `brave://extensions` (en Chrome, `chrome://extensions`).
+3. Activa el **Modo de desarrollador** (arriba a la derecha).
+4. Pulsa **Cargar descomprimida** y selecciona la carpeta del repositorio (donde está `manifest.json`).
+5. Fija **Tab Group Links** en la barra de extensiones.
 
 ## Permisos y privacidad
 
@@ -53,3 +54,7 @@ Requiere Node.js 22 o superior (sin dependencias):
 ```sh
 npm test
 ```
+
+## Licencia
+
+[MIT](LICENSE)
